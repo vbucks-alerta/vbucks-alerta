@@ -93,3 +93,112 @@ input[type="search"],select{width:100%;min-width:0;min-height:44px;border:1px so
 @media(max-width:700px){.limite{padding-inline:14px}.topo-interno{gap:10px;flex-wrap:wrap;padding-block:10px;min-height:65px}.marca{font-size:1.35rem;gap:8px;flex:1}.marca img{width:41px;height:41px}.marca small{font-size:.57rem}.season{padding-left:10px;gap:5px;font-size:.9rem}.infinity{font-size:2rem}.season small{font-size:.48rem}nav{order:4;flex-basis:100%;margin-left:0}nav a{flex:1;text-align:center;padding:8px}.hero{grid-template-columns:minmax(0,1fr);margin-top:15px;gap:11px}.hero-texto{padding:25px 20px}.hero h1{font-size:clamp(2.6rem,10vw,4.7rem)}.hero-lateral{grid-template-rows:auto auto;gap:11px}.relogio{padding:17px}.contador{font-size:clamp(2.5rem,10vw,4rem)}.secao{margin:26px 0}.cabecalho-secao{flex-direction:column;align-items:flex-start;gap:6px}.progresso{flex-wrap:wrap;gap:12px;padding:14px}.progresso-centro{flex-basis:100%;order:3}.ganhos{margin-left:auto}.filtros{grid-template-columns:minmax(0,1fr);padding:14px;gap:10px}.metricas{grid-template-columns:repeat(2,minmax(0,1fr))}.metrica{padding:13px}.historico-titulo img{width:55px;height:55px}.historico-painel{padding:14px}.grafico{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;row-gap:15px}.nota{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}.nota-arte{grid-row:auto}.nota .botao{grid-column:auto;width:100%}.universo-grid{grid-template-columns:1fr;gap:10px}.rodape{flex-direction:column;gap:14px}.missao{padding:14px;gap:10px}.recompensa{font-size:1.5rem;padding:7px}.recompensa img{width:24px;height:24px}}
 @media(max-width:380px){.season{display:none}.hero-texto{padding:20px 15px}.total{gap:9px}.total span{font-size:1rem}.missao{flex-wrap:wrap}.missao-info{flex-basis:100%}.grafico{gap:3px}.coluna .dia{font-size:.61rem}.coluna .valor{font-size:.65rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* V5 — movimento e microinterações (sem alterar a identidade visual). */
+:root {
+  --tempo-interacao: 220ms;
+  --tempo-tema: 380ms;
+  --curva-movimento: cubic-bezier(.22, .75, .25, 1);
+}
+
+/* Transição da página inteira: também suaviza gradientes e mudanças de layout. */
+::view-transition-group(root) {
+  animation-duration: var(--tempo-tema);
+  animation-timing-function: var(--curva-movimento);
+}
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: var(--tempo-tema);
+  animation-timing-function: var(--curva-movimento);
+}
+/* Durante a captura nativa, as cores finais devem estar prontas imediatamente. */
+html.tema-nativo *, html.tema-nativo *::before, html.tema-nativo *::after {
+  transition: none !important;
+}
+
+/* Alternativa para navegadores sem View Transition API. */
+html.tema-suave body,
+html.tema-suave :is(.topo,.marca,.marca img,.marca-acento,.season,.infinity,nav a,
+  .botao,.painel,.hero-texto,.hero-arte,.hero-arte figcaption,.hero-arte figcaption span,
+  .sobretitulo,.rotulo,.muted,small,.contador,.relogio-unidades,.divisor,
+  .cabecalho-secao,.pill,.progresso-centro span,.ganhos strong,.filtros label,
+  input,select,.regiao,.regiao span,.missao-info h3,.missao-info p,.recompensa,
+  .vazio,.vazio p,.metrica strong,.trilho,.coluna .dia,th,td,summary,
+  .nota-arte,.nota p,.universo figure,.universo figcaption,.rodape,.rodape strong,
+  .autoria a,.nota-rodape,.historico-titulo img,progress,.aviso,a) {
+  transition: color var(--tempo-tema) ease, background-color var(--tempo-tema) ease,
+    border-color var(--tempo-tema) ease, box-shadow var(--tempo-tema) ease;
+}
+
+/* Controles: resposta ao passar o mouse, focar ou pressionar. */
+.botao {
+  transition: transform var(--tempo-interacao) var(--curva-movimento),
+    filter var(--tempo-interacao) ease, box-shadow var(--tempo-interacao) ease,
+    border-color var(--tempo-interacao) ease, opacity var(--tempo-interacao) ease;
+}
+.botao:active:not(:disabled) { transform: translateY(1px) scale(.98); }
+#tema:active:not(:disabled) { transform: scale(.9); }
+nav a { transition: color var(--tempo-interacao) ease, background-color var(--tempo-interacao) ease; }
+input[type="search"], select {
+  transition: border-color var(--tempo-interacao) ease, box-shadow var(--tempo-interacao) ease;
+}
+input[type="search"]:focus, select:focus {
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent2) 18%, transparent);
+}
+input[type="checkbox"] { transition: transform 150ms var(--curva-movimento); }
+input[type="checkbox"]:active { transform: scale(.88); }
+summary { transition: color var(--tempo-interacao) ease, opacity var(--tempo-interacao) ease; }
+
+/* Cartões e imagens: movimento discreto, sem mudar tamanhos ou recortar a arte. */
+.missao, .metrica, .hero-arte, .universo figure {
+  transition: transform 260ms var(--curva-movimento), box-shadow 260ms ease, border-color 260ms ease;
+}
+.hero-arte img, .universo img, .nota-arte img { transition: filter 300ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .botao:hover:not(:disabled) { transform: translateY(-2px); }
+  .botao:active:not(:disabled) { transform: translateY(1px) scale(.98); }
+  #tema:hover:not(:disabled) { transform: rotate(12deg); }
+  #tema:active:not(:disabled) { transform: scale(.9); }
+  .missao:hover, .metrica:hover, .hero-arte:hover, .universo figure:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent2);
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--accent2) 18%, transparent);
+  }
+  .hero-arte:hover img, .universo figure:hover img, .nota-arte:hover img { filter: brightness(1.07); }
+  summary:hover { opacity: .8; }
+}
+@media (hover: none) {
+  .botao:hover:not(:disabled) { transform: none; }
+  .botao:active:not(:disabled) { transform: scale(.98); }
+}
+
+/* Progresso: anima o preenchimento quando uma missão é marcada. */
+progress::-webkit-progress-value { transition: width 420ms var(--curva-movimento); }
+progress::-moz-progress-bar { transition: width 420ms var(--curva-movimento); }
+.ponto { transition: background-color 250ms ease, box-shadow 250ms ease; }
+
+/* Pequena abertura do histórico, apenas quando o navegador oferece suporte. */
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: height 300ms var(--curva-movimento), opacity 240ms ease,
+      content-visibility 300ms allow-discrete;
+  }
+  details[open]::details-content { height: auto; opacity: 1; }
+}
+
+/* Respeita as preferências de acessibilidade do sistema. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none !important;
+  }
+  .botao:hover:not(:disabled), .botao:active:not(:disabled),
+  #tema:hover:not(:disabled), #tema:active:not(:disabled),
+  .missao:hover, .metrica:hover, .hero-arte:hover, .universo figure:hover,
+  input[type="checkbox"]:active { transform: none !important; }
+}

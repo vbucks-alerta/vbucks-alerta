@@ -204,7 +204,37 @@ function relogio() {
 function tema() {
     const t=ler('tema','dark')==='light'?'light':'dark';document.documentElement.dataset.theme=t;texto('tema',t==='dark'?'☀':'☾');
 }
-$('tema').addEventListener('click',()=>{salvar('tema',document.documentElement.dataset.theme==='dark'?'light':'dark');tema();});
+// V5: troca de tema com transição nativa e alternativa compatível.
+let trocaTema = null;
+let fimTemaSuave = null;
+function alternarTema() {
+    if(trocaTema) return;
+    const raiz = document.documentElement;
+    const aplicar = () => {
+        salvar('tema', raiz.dataset.theme === 'dark' ? 'light' : 'dark');
+        tema();
+    };
+    const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduzir) { aplicar(); return; }
+    if(typeof document.startViewTransition === 'function' && !document.hidden) {
+        raiz.classList.add('tema-nativo');
+        let transicao;
+        try { transicao = document.startViewTransition(aplicar); }
+        catch { raiz.classList.remove('tema-nativo'); aplicar(); return; }
+        trocaTema = transicao;
+        transicao.finished.catch(() => {}).finally(() => {
+            raiz.classList.remove('tema-nativo');
+            trocaTema = null;
+        });
+        return;
+    }
+    // Suaviza cores e bordas se a API não estiver disponível.
+    clearTimeout(fimTemaSuave);
+    raiz.classList.add('tema-suave');
+    aplicar();
+    fimTemaSuave = setTimeout(() => raiz.classList.remove('tema-suave'), 450);
+}
+$('tema').addEventListener('click', alternarTema);
 $('busca').addEventListener('input',renderizarMissoes);
 for(const id of ['regiao','ordem','pendentes']) $(id).addEventListener('change',renderizarMissoes);
 $('atualizar').addEventListener('click',carregar);
