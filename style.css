@@ -202,3 +202,19 @@ progress::-moz-progress-bar { transition: width 420ms var(--curva-movimento); }
   .missao:hover, .metrica:hover, .hero-arte:hover, .universo figure:hover,
   input[type="checkbox"]:active { transform: none !important; }
 }
+
+
+/* V6 — navegação permanente e leitura simplificada do histórico. */
+:root { --altura-cabecalho: 83px; }
+html { scroll-padding-top: var(--altura-cabecalho); }
+.topo { position: sticky; top: 0; z-index: 50; }
+/* O scroll-margin original da seção fornece o espaço após o cabeçalho. */
+.relogio .contador { margin-bottom: 8px; }
+.metrica strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; }
+.metrica-unidade { font: 700 .82rem/1.2 var(--body); color: var(--muted); white-space: nowrap; }
+.metrica small { font-size: .82rem; }
+:root[data-theme="light"] .metrica strong { justify-content: center; }
+:root[data-theme="light"] .metrica-unidade { color: #103e67; }
+@media(max-width:700px) {
+  :root { --altura-cabecalho: 112px; }
+}

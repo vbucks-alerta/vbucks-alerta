@@ -152,7 +152,16 @@ function renderizarHistorico() {
         const dias = Math.round((Date.parse(fim)-Date.parse(inicio))/DIA)+1;
         const valores = Object.entries(registros).filter(([d])=>d>=inicio && d<=fim).map(([,r])=>r);
         const el=node('div','metrica painel');
-        el.append(node('span','rotulo',label),node('strong','',valores.length?numero(valores.reduce((s,r)=>s+r.total,0)):'—'),node('small','',`${valores.length}/${dias} dias registrados${valores.length && valores.length<dias?' · parcial':''}`));
+        const valor = node('strong','',valores.length ? numero(valores.reduce((s,r)=>s+r.total,0)) : '—');
+        if(valores.length) valor.append(node('span','metrica-unidade',' V-Bucks'));
+        let detalhe;
+        if(!valores.length) detalhe = 'Sem dados';
+        else if(dias === 1) {
+            const quantidade = valores[0].count;
+            detalhe = quantidade === 0 ? 'Nenhuma missão' : quantidade === 1 ? '1 missão' : `${numero(quantidade)} missões`;
+        } else if(valores.length < dias) detalhe = `${valores.length} de ${dias} dias com dados`;
+        else detalhe = 'Período completo';
+        el.append(node('span','rotulo',label), valor, node('small','',detalhe));
         return el;
     }
     $('metricas').replaceChildren(metrica('HOJE',hoje,hoje),metrica('ONTEM',deslocarDia(hoje,-1),deslocarDia(hoje,-1)),metrica('ÚLTIMOS 7 DIAS',deslocarDia(hoje,-6),hoje),metrica('ÚLTIMOS 30 DIAS',deslocarDia(hoje,-29),hoje),metrica('ESTE ANO',hoje.slice(0,4)+'-01-01',hoje));
@@ -234,6 +243,17 @@ function alternarTema() {
     aplicar();
     fimTemaSuave = setTimeout(() => raiz.classList.remove('tema-suave'), 450);
 }
+// V6: mantém os destinos dos links abaixo do cabeçalho fixo ao rolar.
+const cabecalhoFixo = document.querySelector('.topo');
+function ajustarAlturaCabecalho() {
+    document.documentElement.style.setProperty('--altura-cabecalho', `${Math.ceil(cabecalhoFixo.getBoundingClientRect().height)}px`);
+}
+ajustarAlturaCabecalho();
+if(typeof ResizeObserver === 'function') {
+    new ResizeObserver(ajustarAlturaCabecalho).observe(cabecalhoFixo);
+}
+window.addEventListener('resize', ajustarAlturaCabecalho);
+
 $('tema').addEventListener('click', alternarTema);
 $('busca').addEventListener('input',renderizarMissoes);
 for(const id of ['regiao','ordem','pendentes']) $(id).addEventListener('change',renderizarMissoes);
