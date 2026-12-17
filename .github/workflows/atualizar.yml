@@ -5,7 +5,7 @@ on:
     branches: [main]
   schedule:
     # Horários UTC: 21h07, 21h17, 21h37 e 21h57 de Brasília.
-    - cron: '7,17,37,57 0 * * *'
+    - cron: '0,7,17,37,57 0 * * *'
     # Checagens adicionais ao longo da rotação, inclusive 22h07.
     - cron: '7 1,4,8,12,16,20 * * *'
 permissions:
