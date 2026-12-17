@@ -1,0 +1,65 @@
+name: Atualizar missões e publicar
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    # Horários UTC: 21h07, 21h17, 21h37 e 21h57 de Brasília.
+    - cron: '7,17,37,57 0 * * *'
+    # Checagens adicionais ao longo da rotação, inclusive 22h07.
+    - cron: '7 1,4,8,12,16,20 * * *'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: vbucks-pages
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Testar parser
+        run: python -m unittest discover -s tests
+      - name: Consultar fontes
+        id: consulta
+        continue-on-error: true
+        run: python atualizar_missoes.py
+      - name: Salvar registros confirmados
+        if: steps.consulta.outcome == 'success'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dados/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Atualiza alertas de V-Bucks'
+            git push origin HEAD:main
+          fi
+      - name: Preparar site estático
+        run: |
+          mkdir -p public
+          cp index.html style.css script.js icone.svg public/
+          cp -r dados public/
+          touch public/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deploy
+      - name: Informar falha da fonte
+        if: steps.consulta.outcome == 'failure'
+        run: |
+          echo '::warning::A fonte não pôde ser confirmada. O site foi publicado preservando os registros anteriores.'
+          exit 1
