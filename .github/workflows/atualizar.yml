@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # Horários UTC: 21h07, 21h17, 21h37 e 21h57 de Brasília.
+    # Horários UTC: 21h00, 21h07, 21h17, 21h37 e 21h57 de Brasília.
     - cron: '0,7,17,37,57 0 * * *'
     # Checagens adicionais ao longo da rotação, inclusive 22h07.
     - cron: '7 1,4,8,12,16,20 * * *'
@@ -48,10 +48,15 @@ jobs:
           fi
       - name: Preparar site estático
         run: |
-          mkdir -p public
-          cp index.html style.css script.js icone.svg public/
-          cp -r dados public/
-          touch public/.nojekyll
+          if [ -f publicar_site.py ]; then
+            python publicar_site.py
+          else
+            # Compatibilidade durante o envio manual da atualização visual.
+            mkdir -p public
+            cp index.html style.css script.js icone.svg public/
+            cp -r dados public/
+            touch public/.nojekyll
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
