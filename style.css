@@ -226,3 +226,90 @@ summary { cursor: pointer; color: var(--accent2); font-weight: 700; margin-top: 
     html { scroll-behavior: auto; }
     * { transition: none !important; }
 }
+
+/* Edição 3 — artes originais fornecidas pelo criador do site. */
+:root { --bg: #0b1020; --panel: #151d33; --panel2: #202b49; --border: #303e60; --top: #10182c; --accent: #ffe139; --accent2: #4bc7ff; }
+:root[data-theme="light"] { --bg: #e9effa; --panel: #ffffff; --panel2: #e8eefb; --border: #bdcce4; --top: #ffffff; --accent: #775200; --accent2: #0868b3; }
+body { background: radial-gradient(ellipse at 90% 0%, #33226040, transparent 48rem), var(--bg); }
+.topo { border-bottom: 2px solid var(--accent2); }
+.topo-interno { min-height: 70px; }
+.marca { font-style: italic; }
+.marca img,.total img,.recompensa img,.vazio img { border-radius: 50%; object-fit: cover; aspect-ratio: 1; clip-path: circle(47%); }
+.marca img { width: 48px; height: 48px; }
+.hero { padding: 0; gap: 0; grid-template-columns: minmax(0,1.85fr) minmax(0,1fr); align-items: stretch; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); min-height: 360px; }
+.hero::before,.hero::after { content: none; }
+.hero-texto {
+    position: relative; min-width: 0; padding: clamp(24px,3.5vw,45px);
+    background-image: linear-gradient(90deg,rgba(10,16,40,.98) 0%,rgba(18,22,61,.94) 26%,rgba(20,24,61,.76) 46%,rgba(20,24,61,.12) 100%), url('assets/herois.webp');
+    background-size: cover; background-position: center, 65% center;
+    color: #fff; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    border-left: 5px solid #4bc7ff;
+}
+.hero-tag { font: 800 .74rem/1.4 var(--body); letter-spacing: .15em; color: #d6e5ff; margin-bottom: 13px; }
+.hero-tag b { color: #ffe139; }
+.hero .sobretitulo { background: #111a35e8; border-color: #8099d077; color: #f2f5ff; }
+.hero h1 { max-width: 100%; color: #fff; font-size: clamp(2.8rem,5.4vw,4.75rem); text-shadow: 0 3px 14px #0006; }
+.hero h1 em { color: #ffe139; white-space: nowrap; }
+.hero .muted,.hero-resumo,.hero .total small { color: #e4edff; }
+:root[data-theme="light"] .hero .muted,:root[data-theme="light"] .hero-resumo { color: #e4edff; }
+.hero .total { margin-top: 18px; }
+.hero .total strong { color: #9ceaff; font-size: clamp(4rem,7vw,6rem); text-shadow: 0 3px 13px #0005; }
+.hero .total img { width: clamp(50px,5.7vw,70px); }
+.hero-resumo { max-width: 460px; font-size: .95rem; text-shadow: 0 1px 5px #000; }
+.hero .primario { min-width: 168px; }
+.relogio { align-self: center; margin: 20px; padding: 22px 18px; box-shadow: none; background: var(--top); border: 1px solid var(--border); border-top: 4px solid var(--accent); }
+.contador { font-size: clamp(2rem,4.1vw,3.6rem); }
+.secao { margin: 32px 0; }
+.cabecalho-secao { border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.cabecalho-secao h2 { letter-spacing: .005em; }
+.cabecalho-secao .sobretitulo { letter-spacing: .14em; }
+.progresso { border-left: 4px solid var(--accent2); }
+.filtros { background: var(--panel); }
+.vazio { background: linear-gradient(120deg,var(--panel),var(--panel2)); padding: 28px 20px; }
+.vazio img { width: 57px; }
+.missao { border-radius: 7px; }
+.missao-info h3 { font-family: var(--heading); font-weight: 800; }
+.recompensa { border-color: var(--border); }
+.recompensa img { height: 29px; width: 29px; }
+.historico-titulo { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.historico-titulo img { flex: none; width: 65px; height: 65px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); background: white; }
+.historico-cabecalho { align-items: center; }
+.metrica { border-radius: 7px; }
+.compacto { padding-bottom: 12px; }
+.nota { position: relative; isolation: isolate; min-height: 174px; overflow: hidden; color: #fff; background: #21183d; border: 1px solid #6752a0; border-left: 4px solid #a28aff; border-radius: 8px; padding: 26px; }
+.nota::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,#17152eea 0%,#211638e8 42%,#20163770 100%),url('assets/rei-tempestade.webp') center 42% / cover no-repeat; pointer-events: none; }
+.nota p { color: #e0e7fa; max-width: 530px; }
+.nota .botao { background: #ffe139; color: #161b2c; border-color: #ffe139; flex-shrink: 0; }
+.universo { margin: 24px 0; }
+.universo-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-size: .82rem; }
+.universo-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.universo figure { margin: 0; position: relative; overflow: hidden; background: var(--panel2); border: 1px solid var(--border); border-radius: 7px; aspect-ratio: 2.45; }
+.universo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.universo figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg,#080d20e6,transparent 64%); pointer-events: none; }
+.universo figcaption { position: absolute; bottom: 9px; left: 13px; z-index: 1; color: white; font: 800 clamp(1rem,2vw,1.6rem)/1.2 var(--heading); text-transform: uppercase; text-shadow: 0 2px 5px #000; }
+.rodape { border-top: 2px solid var(--border); }
+@media(max-width:900px) {
+    .hero { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); }
+    .hero-texto { padding: 24px; }
+    .hero h1 { font-size: clamp(2.6rem,5.4vw,4.4rem); }
+    .relogio { margin: 13px; padding: 16px 12px; }
+}
+@media(max-width:640px) {
+    .marca img { width: 38px; height: 38px; }
+    .hero { grid-template-columns: minmax(0,1fr); padding: 0; }
+    .hero-texto { padding: 22px 18px; background-position: center, 66% center; background-image: linear-gradient(90deg,#0b1026f5,#1a2355cf 56%,#1a235550),url('assets/herois.webp'); }
+    .hero h1 { font-size: clamp(2.5rem,9.5vw,4.2rem); }
+    .hero .total strong { font-size: 4.5rem; }
+    .relogio { margin: 12px; padding: 20px 15px; }
+    .contador { font-size: clamp(2.5rem,10vw,4rem); }
+    .historico-cabecalho { align-items: flex-start; }
+    .historico-titulo img { width: 50px; height: 50px; }
+    .nota { padding: 20px; min-height: 190px; align-items: stretch; }
+    .universo-grid { grid-template-columns: 1fr; gap: 8px; }
+    .universo figure { aspect-ratio: 3.2; }
+    .universo figcaption { font-size: 1.4rem; }
+}
+@media(max-width:360px) { .hero-texto { padding: 18px 13px; } .hero h1 { font-size: 2.35rem; } }
+
+/* Uma região com apenas um alerta aproveita toda a largura. */
+.cards > .missao:only-child { grid-column: 1 / -1; }

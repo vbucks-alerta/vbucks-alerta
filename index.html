@@ -7,14 +7,14 @@
   <meta name="description" content="Acompanhe exclusivamente os alertas de missões com V-Bucks no Fortnite Salve o Mundo.">
   <meta name="author" content="ModernNewt1208">
   <title>V-Bucks Alerta | Salve o Mundo</title>
-  <link rel="icon" href="icone.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="icon" href="assets/vbucks.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <header class="topo">
     <div class="limite topo-interno">
-      <a class="marca" href="./"><img src="icone.svg" alt="" width="43" height="43"><span>V-BUCKS<span class="marca-acento"> ALERTA</span><small>SALVE O MUNDO</small></span></a>
+      <a class="marca" href="./"><img src="assets/vbucks.webp" alt="" width="43" height="43"><span>V-BUCKS<span class="marca-acento"> ALERTA</span><small>SALVE O MUNDO</small></span></a>
       <nav aria-label="Navegação"><a href="#missoes">Missões</a><a href="#historico">Histórico</a></nav>
       <button id="tema" class="botao icone" type="button" aria-label="Alternar tema" title="Alternar tema">☀</button>
     </div>
@@ -22,10 +22,11 @@
   <main class="limite">
     <section class="hero" aria-labelledby="titulo">
       <div class="hero-texto">
+        <span class="hero-tag">FORTNITE <b>•</b> SALVE O MUNDO</span>
         <span class="sobretitulo"><span class="ponto" id="ponto"></span><span id="status">Consultando dados</span></span>
-        <h1 id="titulo">V-Bucks <em>de hoje.</em></h1>
+        <h1 id="titulo">V-Bucks <em>de hoje</em></h1>
         <p id="rotacao" class="muted">Rotação diária · 21h de Brasília</p>
-        <div class="total"><img src="icone.svg" width="64" height="64" alt=""><strong id="total">—</strong><span>V-Bucks<br><small>disponíveis em alertas</small></span></div>
+        <div class="total"><img src="assets/vbucks.webp" width="64" height="64" alt=""><strong id="total">—</strong><span>V-Bucks<br><small>disponíveis em alertas</small></span></div>
         <p id="resumo" class="hero-resumo" aria-live="polite">Carregando os alertas da rotação atual…</p>
         <a class="botao primario" href="#missoes">Ver missões <span aria-hidden="true">↓</span></a>
       </div>
@@ -56,11 +57,19 @@
       <div id="lista" aria-live="polite"><div class="vazio painel"><h3>Carregando missões…</h3><p>Aguarde a leitura dos dados publicados.</p></div></div>
     </section>
     <section id="historico" class="secao">
-      <div class="cabecalho-secao"><div><span class="sobretitulo">ESTATÍSTICAS</span><h2>Histórico de V-Bucks</h2></div><span class="muted">Alertas oferecidos, não saldo pessoal.</span></div>
+      <div class="cabecalho-secao historico-cabecalho"><div class="historico-titulo"><img src="assets/pilha-vbucks.webp" alt="" width="76" height="76"><div><span class="sobretitulo">ESTATÍSTICAS</span><h2>Histórico de V-Bucks</h2></div></div><span class="muted">Alertas oferecidos, não saldo pessoal.</span></div>
       <div id="metricas" class="metricas"></div>
       <div class="painel historico-painel"><div class="cabecalho-secao compacto"><h3>Últimas 14 rotações</h3><span class="muted">V-Bucks por dia</span></div><div id="grafico" class="grafico" role="group" aria-label="Histórico de recompensas nos últimos 14 dias"></div><p class="muted legenda-grafico">— = sem registro. Zero = nenhuma missão confirmada.</p><details><summary>Ver histórico detalhado</summary><div class="tabela-wrap"><table><thead><tr><th>Rotação (UTC)</th><th>Missões</th><th>V-Bucks</th></tr></thead><tbody id="tabela"></tbody></table></div></details></div>
     </section>
     <section class="painel nota"><div><h3>Não perca as novas missões</h3><p>Ative avisos neste navegador. Funcionam somente enquanto a página estiver aberta e o navegador permitir notificações.</p></div><button id="notificar" class="botao secundario" type="button">Ativar avisos</button></section>
+    <section class="universo" aria-label="Imagens do Salve o Mundo">
+      <div class="universo-topo"><span class="sobretitulo">FORTNITE • SALVE O MUNDO</span><span class="muted">Arte do jogo</span></div>
+      <div class="universo-grid">
+        <figure><img src="assets/floresta.webp" alt="Fortificação em uma floresta de outono" width="597" height="335"><figcaption>Explore</figcaption></figure>
+        <figure><img src="assets/mapa.webp" alt="Mapa de uma área cercada pela tempestade" width="738" height="402"><figcaption>Encontre missões</figcaption></figure>
+        <figure><img src="assets/escudo-tempestade.webp" alt="Escudo antitempestade em um cenário noturno" width="738" height="369"><figcaption>Defenda o mundo</figcaption></figure>
+      </div>
+    </section>
     <section class="nota-rodape"><strong>Importante:</strong> recompensas em V-Bucks são destinadas a contas Fundadoras elegíveis. Confirme a missão e a recompensa no mapa do jogo. Os checkboxes registram apenas o que você marca neste dispositivo; não há sincronização com sua conta Epic.</section>
   </main>
   <footer class="limite rodape"><div><strong>V-Bucks Alerta</strong><p>Projeto independente de fãs · sem vínculo com a Epic Games.</p><p class="autoria">Desenvolvido por <a href="https://github.com/ModernNewt1208" target="_blank" rel="noopener noreferrer">ModernNewt1208</a></p></div><div>Fonte: <a href="https://hawkbucks.com/en/vbucks-missions" target="_blank" rel="noopener noreferrer">HawkBucks</a> · <a href="https://fortnitedb.com/" target="_blank" rel="noopener noreferrer">FortniteDB</a><br><span id="fonte">Aguardando consulta</span></div></footer>

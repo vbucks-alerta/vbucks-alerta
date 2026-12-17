@@ -87,7 +87,7 @@ function progresso() {
 }
 function vazio(titulo, descricao) {
     const box = node('div','vazio painel');
-    const img = node('img'); img.src = 'icone.svg'; img.alt = ''; box.append(img,node('h3','',titulo),node('p','',descricao));
+    const img = node('img'); img.src = 'assets/vbucks.webp'; img.alt = ''; box.append(img,node('h3','',titulo),node('p','',descricao));
     $('lista').replaceChildren(box);
 }
 function card(m, feito) {
@@ -99,7 +99,7 @@ function card(m, feito) {
     const check = node('input'); check.type = 'checkbox'; check.checked = feito; check.setAttribute('aria-label','Marcar ' + m.name + ' como concluída');
     check.addEventListener('change',()=>marcar(m.id,check.checked));
     label.append(check,document.createTextNode(feito ? 'Concluída' : 'Marcar como concluída')); info.append(label);
-    const recompensa = node('div','recompensa'); const img = node('img'); img.src='icone.svg'; img.alt='V-Bucks'; recompensa.append(img,document.createTextNode(numero(m.vbucks)));
+    const recompensa = node('div','recompensa'); const img = node('img'); img.src='assets/vbucks.webp'; img.alt='V-Bucks'; recompensa.append(img,document.createTextNode(numero(m.vbucks)));
     artigo.append(info,recompensa); return artigo;
 }
 function normalizar(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
@@ -174,7 +174,7 @@ function notificarNovas() {
     if(!atual() || !dados.missions.length || !ler('avisos',false) || !('Notification' in window) || Notification.permission!=='granted') return;
     const chave='notificado:'+dados.rotation;
     if(ler(chave,false)) return;
-    try { new Notification('V-Bucks Alerta',{body:`${dados.missions.reduce((s,m)=>s+m.vbucks,0)} V-Bucks em ${dados.missions.length} missão(ões).`,icon:'icone.svg'});salvar(chave,true); }
+    try { new Notification('V-Bucks Alerta',{body:`${dados.missions.reduce((s,m)=>s+m.vbucks,0)} V-Bucks em ${dados.missions.length} missão(ões).`,icon:'assets/vbucks.webp'});salvar(chave,true); }
     catch { texto('notificar','Avisos indisponíveis neste navegador'); }
 }
 async function carregar() {
