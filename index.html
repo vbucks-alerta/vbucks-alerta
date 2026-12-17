@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1121">
+  <meta name="description" content="Acompanhe exclusivamente os alertas de missões com V-Bucks no Fortnite Salve o Mundo.">
+  <title>V-Bucks Alerta | Salve o Mundo</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="limite topo-interno">
+      <a class="marca" href="./"><img src="icone.svg" alt="" width="43" height="43"><span>V-BUCKS<span class="marca-acento"> ALERTA</span><small>SALVE O MUNDO</small></span></a>
+      <nav aria-label="Navegação"><a href="#missoes">Missões</a><a href="#historico">Histórico</a></nav>
+      <button id="tema" class="botao icone" type="button" aria-label="Alternar tema" title="Alternar tema">☀</button>
+    </div>
+  </header>
+  <main class="limite">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-texto">
+        <span class="sobretitulo"><span class="ponto" id="ponto"></span><span id="status">Consultando dados</span></span>
+        <h1 id="titulo">V-Bucks <em>de hoje.</em></h1>
+        <p id="rotacao" class="muted">Rotação diária · 21h de Brasília</p>
+        <div class="total"><img src="icone.svg" width="64" height="64" alt=""><strong id="total">—</strong><span>V-Bucks<br><small>disponíveis em alertas</small></span></div>
+        <p id="resumo" class="hero-resumo" aria-live="polite">Carregando os alertas da rotação atual…</p>
+        <a class="botao primario" href="#missoes">Ver missões <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="relogio painel">
+        <div class="rotulo">PRÓXIMA ROTAÇÃO</div>
+        <div id="contador" class="contador" aria-label="Tempo até a próxima rotação">--:--:--</div>
+        <div class="relogio-unidades"><span>HORAS</span><span>MINUTOS</span><span>SEGUNDOS</span></div>
+        <div class="divisor"></div>
+        <p>Todos os dias, às <strong>21h</strong> (Brasília).</p>
+        <p class="muted" id="atualizacao">Última atualização: —</p>
+        <button id="atualizar" class="botao secundario" type="button">↻ Atualizar dados</button>
+      </div>
+    </section>
+    <div id="aviso" class="aviso" hidden role="status"></div>
+    <section id="missoes" class="secao">
+      <div class="cabecalho-secao"><div><span class="sobretitulo">ALERTAS DIÁRIOS</span><h2>Missões disponíveis <span id="quantidade" class="pill">—</span></h2></div><span class="muted" id="restantes">—</span></div>
+      <div class="progresso painel">
+        <div><span class="rotulo">SEU PROGRESSO</span><strong id="concluidas">—</strong></div>
+        <div class="progresso-centro"><progress id="barra" value="0" max="100" aria-label="Progresso das missões concluídas"></progress><span id="percentual">—</span></div>
+        <div class="ganhos"><span class="muted">V-Bucks marcados</span><strong id="ganhos">—</strong></div>
+      </div>
+      <div class="filtros painel">
+        <label>Buscar missão <input id="busca" type="search" placeholder="Nome ou bioma…"></label>
+        <label>Região <select id="regiao"><option value="todos">Todas as regiões</option><option>Stonewood</option><option>Plankerton</option><option>Canny Valley</option><option>Twine Peaks</option></select></label>
+        <label>Ordenar <select id="ordem"><option value="power">Menor poder</option><option value="reward">Maior recompensa</option></select></label>
+        <label class="check"><input id="pendentes" type="checkbox"> Ocultar concluídas</label>
+      </div>
+      <div id="lista" aria-live="polite"><div class="vazio painel"><h3>Carregando missões…</h3><p>Aguarde a leitura dos dados publicados.</p></div></div>
+    </section>
+    <section id="historico" class="secao">
+      <div class="cabecalho-secao"><div><span class="sobretitulo">ESTATÍSTICAS</span><h2>Histórico de V-Bucks</h2></div><span class="muted">Alertas oferecidos, não saldo pessoal.</span></div>
+      <div id="metricas" class="metricas"></div>
+      <div class="painel historico-painel"><div class="cabecalho-secao compacto"><h3>Últimas 14 rotações</h3><span class="muted">V-Bucks por dia</span></div><div id="grafico" class="grafico" role="group" aria-label="Histórico de recompensas nos últimos 14 dias"></div><p class="muted legenda-grafico">— = sem registro. Zero = nenhuma missão confirmada.</p><details><summary>Ver histórico detalhado</summary><div class="tabela-wrap"><table><thead><tr><th>Rotação (UTC)</th><th>Missões</th><th>V-Bucks</th></tr></thead><tbody id="tabela"></tbody></table></div></details></div>
+    </section>
+    <section class="painel nota"><div><h3>Não perca as novas missões</h3><p>Ative avisos neste navegador. Funcionam somente enquanto a página estiver aberta e o navegador permitir notificações.</p></div><button id="notificar" class="botao secundario" type="button">Ativar avisos</button></section>
+    <section class="nota-rodape"><strong>Importante:</strong> recompensas em V-Bucks são destinadas a contas Fundadoras elegíveis. Confirme a missão e a recompensa no mapa do jogo. Os checkboxes registram apenas o que você marca neste dispositivo; não há sincronização com sua conta Epic.</section>
+  </main>
+  <footer class="limite rodape"><div><strong>V-Bucks Alerta</strong><p>Projeto independente de fãs · sem vínculo com a Epic Games.</p></div><div>Fonte: <a href="https://hawkbucks.com/en/vbucks-missions" target="_blank" rel="noopener noreferrer">HawkBucks</a> · <a href="https://fortnitedb.com/" target="_blank" rel="noopener noreferrer">FortniteDB</a><br><span id="fonte">Aguardando consulta</span></div></footer>
+</body>
+</html>
