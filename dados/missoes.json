@@ -1,17 +1,7 @@
 {
-  "rotation": "2026-12-24",
-  "updated_at": "2026-12-24T21:00:00Z",
-  "expires_at": "2026-12-25T00:00:00Z",
+  "rotation": "2026-12-25",
+  "updated_at": "2026-12-25T04:30:00Z",
+  "expires_at": "2026-12-26T00:00:00Z",
   "source": "HawkBucks",
-  "missions": [
-    {
-      "id": "4053c95815b4dd4be6a2",
-      "region": "Twine Peaks",
-      "name": "Cavalgar o relâmpago",
-      "original_name": "Ride The Lightning",
-      "biome": "Rota do Trovão 99",
-      "power": 108,
-      "vbucks": 50
-    }
-  ]
+  "missions": []
 }
